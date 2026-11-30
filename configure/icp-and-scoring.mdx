@@ -28,48 +28,56 @@ The AI scores every company and contact against this description together with t
 
 ## Configure the structured criteria
 
+The person fields sit together in **The person**, in the order they build one: job titles, excluded titles, seniority, departments. It needs at least one job title; the rest is optional.
+
 | Setting | How it is used |
 |---|---|
 | **Job Titles — Tier 1 (primary ICP)** | The roles you actually want. Searched first at every company. |
 | **Job Titles — Tier 2 (fallback)** | Roles you would take instead, such as Managing Director at a small company or an adjacent role. Searched only at companies where no Tier 1 title was found. |
 | **Seniority Levels** | The levels you want to talk to, from **C-level / Owner** to **Entry / Junior**. Leave everything unticked for no preference. **Decision-makers only** ticks **C-level / Owner** and **VP / Head of / Director** in one click; selling mostly to small companies, add **Manager / Team Lead**, where managers often decide. Selecting it again keeps your selection, and ticking another level leaves the preset. |
+| **Departments** | LinkedIn's departments, such as Marketing or Sales. After your job titles, the contact search also looks for people in these departments at your seniority levels. They are searched only together with a seniority level, so the field stays greyed out until you tick one. Leave empty for no department filter. |
 | **Excluded Job Titles** | Titles to keep out of outreach, even when they appear in search results. |
-| **Locations** | Countries to target. Regions, metro areas, and towns work too, such as `Bavaria` or `Hamburg, Germany`; give a town its country. Searches on LinkedIn also understand LinkedIn's own regions, such as `Europe`, `DACH`, `Nordics` or `EU`. Leave empty for no location filter. |
+| **People in** | Where the person lives or works, wherever their company is based. Countries, regions, metro areas, and towns all work, such as `Bavaria` or `Hamburg, Germany`; give a town its country. Searches on LinkedIn also understand LinkedIn's own regions, such as `Europe`, `DACH`, `Nordics` or `EU`. |
+| **Headquarters in** | Where the company has its head office, written the same way. Empty means anywhere, but a search for new companies then looks for companies in your **People in** places. Leave both fields empty for no location filter; a search for new companies needs a place in one of them. |
 | **Industries** | LinkedIn industries to focus on. Leave empty for no industry filter. In the web search for new companies by event they are a preference, not a filter; see [Run signal searches from My jobs](#run-signal-searches-from-my-jobs). |
 | **Industries to leave out** | LinkedIn industries the Sales Agent leaves out when it searches for new companies. They also hold for signal searches and are a hard lock there. They do not apply to CSV imports or your own Sales Navigator searches. Use LinkedIn's industry names, such as Banking or Law Practice. The setup wizard asks for the same field. |
 | **Company Size** | Headcount ranges to target. Nothing selected means no size filter. Companies whose headcount is unknown are never filtered out. The ranges also feed **Size fit** in the score. |
 | **Revenue (estimated)** | Revenue ranges to target, from **$0-$1M** to **$1B+**. Nothing selected means no revenue filter. It applies only when you search for new companies in [**Search our database**](/configure/add-prospects#search-at-your-companies), never to CSV imports or your own Sales Navigator searches. Companies whose revenue is unknown are never filtered out. A revenue range uses fewer of our search sources, so a search finds fewer people. |
-| **Customers** | Whether the companies you look for sell to businesses or consumers: **Both**, **B2B only**, or **B2C only**. It applies only when you search for new companies in [**Search our database**](/configure/add-prospects#search-at-your-companies). **B2B only** or **B2C only** uses fewer of our search sources, so a search finds fewer people. |
+| **Customers** | Whether the companies you look for sell to businesses or consumers: **Both**, **B2B only**, or **B2C only**. It applies only when you search for new companies in [**Search our database**](/configure/add-prospects#search-at-your-companies). With **B2B only** or **B2C only**, the field warns that a search can cost more credits: it also finds companies of the other kind, checks them, and leaves them out. |
 | **ICP Keywords** | Specialties, business models, or other terms that indicate a fitting company. |
 | **Max Contacts per Company** | Hard cap per company: the contact search finds at most this many people there, and at most this many are in outreach at once. Three to four is a normal starting point; ten is the maximum. |
 | **Fill up to the max** | When the first source finds fewer people than your maximum, the next sources are asked too. Costs about three times the search credits. |
+| **Search companies that already have people** | Your automatic search also takes companies where you already have someone, and adds people there up to **Max Contacts per Company**. Off, the default, it searches only companies with nobody yet. |
 | **Retry bad emails at another source** | When a found email turns out invalid, bounces, or sits on a domain that is not the company's, the contact is looked up again at the next source. Each retry costs extra credits. |
 
-Two rows on the page are collapsed and show their current values: **Scoring** holds the score weights and the two thresholds, and **Search and lookups** holds **Max Contacts per Company**, **Fill up to the max**, **Retry bad emails at another source**, **Queue order**, and **Export LinkedIn posts and comments**. Open a row to change it.
+Two rows on the page are collapsed and show their current values: **Scoring** holds the score weights and the two thresholds, and **Search and lookups** holds **Max Contacts per Company**, **Fill up to the max**, **Search companies that already have people**, **Retry bad emails at another source**, **Queue order**, and **Export LinkedIn posts and comments**. Open a row to change it.
+
+Fields tagged **Sales Navigator**, such as **Total years of experience**, **Headcount growth**, and **Department size**, are filters for Sales Navigator searches built from your Targeting. Those run once keinsaas switches them on with you.
 
 ## Contacts outside your filters
 
-**Excluded Job Titles**, **Seniority Levels**, **Locations**, and **Company Size** are hard filters. A contact who fails one is kept but set aside without a seat, so no outreach starts for them. Search results that land there still cost the credits that found them.
+**Excluded Job Titles**, **Seniority Levels**, **People in**, **Headquarters in**, and **Company Size** are hard filters. A contact who fails one is kept but set aside without a seat, so no outreach starts for them. Search results that land there still cost the credits that found them.
 
 - Missing information passes. A contact whose seniority, location, or company size is unknown is never set aside for it.
-- A location fails only when neither the person nor the company is in your target locations.
+- The person's location decides first: a person whose location is known and outside **People in** fails, even when the company is inside. When the person's location is unknown, the company's decides.
+- With **Headquarters in** set, a company whose head office is known and outside it fails too.
 - A title you listed under Tier 1 or Tier 2 wins over **Excluded Job Titles** and **Seniority Levels**.
 - Contacts already in outreach are not affected by later filter changes.
 
-On **Prospects**, the **Contacts** tab shows these contacts with the stage **Not in pipeline**. Hover the badge to see the reason, for example `Outside your filters: …`. When you loosen a filter and refresh the scores, contacts that now pass get their seat back.
+On **Prospects**, the **Contacts** tab shows these contacts with the stage **Not in pipeline**. Hover the badge to see the reason, for example `Outside your filters: …`. When you loosen a filter, contacts that now pass get their seat back once the scores are recalculated.
 
 ## Understand the score
 
 Each contact receives a 0–100 **ICP** score. Half of it comes from the person, half from the company. The company's own 0–100 score is called **Company Fit**.
 
 - **Job fit** — how closely the person's title matches your Tier 1 and Tier 2 titles and seniority levels
-- **Location fit** — whether the person and the company are in your target locations; it counts in both halves
+- **Location fit** — whether the person is in your **People in** places and the company in your **Headquarters in** places (in **People in** while **Headquarters in** is empty); it counts in both halves
 - **Industry fit** — the company's industry, rated on a built-in industry scale. Your **Industries** list counts through the AI company review instead.
 - **Size fit**: how well the company's headcount fits your **Company Size** ranges. It counts only when you have picked sizes and the company's size is known.
 
-An AI review of each company against your ICP then moves the score: up 15 points for a clear fit, down 15 for a poor fit, unchanged when the result is unclear or the company has not been reviewed yet. The review reads the company's description and its own keywords.
+An AI review of each company against your ICP then moves the score: up 15 points for a clear fit, unchanged when the result is unclear or the company has not been reviewed yet. A company the review finds not a fit drops to 0, and so do its people, so nobody new there enters outreach. People already in outreach carry on, and a contact you marked **Contact first** keeps their place. The company panel then reads **AI check: not a fit** next to the score, and **Companies** marks the score with an icon that says the same. The review reads the company's description and its own keywords.
 
-Set the factors under **ICP Score Weights**. The weights are relative and do not need to add up to 100. Next to each one, the dashboard shows its real share of the score (**= X% of score**). **Size fit** starts at 0, so it counts only once you raise it. Because the score is split into two halves, the defaults of 50, 30, 20, and 0 make job fit about 36%, industry fit 30%, and location fit 34% of the score. With **Size fit** at 20 and sizes picked, the shares become 36%, 21%, 29%, and 14%.
+Set the factors under **ICP Score Weights**. The weights are relative and do not need to add up to 100. Next to each one, the dashboard shows its real share of the score (**= X% of score**). **Size fit** counts only while you have picked sizes. Because the score is split into two halves, the defaults of 50, 30, 20, and 21 make job fit about 36%, industry fit 21%, location fit 28%, and size fit 15% of the score. With no sizes picked, the shares are 36%, 30%, and 34%.
 
 ### Read the score chips
 
@@ -82,7 +90,7 @@ Set the factors under **ICP Score Weights**. The weights are relative and do not
 | **High** | 70 to 85 |
 | **Excellent** | above 85 |
 
-Tables show the number; hover the chip to see the band. Panels show the number and the band. A **!** next to a score means it is outdated: you changed your targeting after it was calculated (see [Refresh existing scores](#refresh-existing-scores)). A pencil mark means an admin set a company's **Company Fit** by hand; see [Set Company Fit by hand](/operate/prospects-and-companies#set-company-fit-by-hand).
+Tables show the number; hover the chip to see the band. Panels show the number and the band. A pencil mark means an admin set a company's **Company Fit** by hand; see [Set Company Fit by hand](/operate/prospects-and-companies#set-company-fit-by-hand).
 
 ## Use the two thresholds
 
@@ -92,7 +100,7 @@ Only contacts at or above this score enter automated outreach. Set it to `0` to 
 
 ### Phone enrichment ICP threshold
 
-Only contacts at or above this score get a phone lookup: in automated outreach runs, in scheduled searching, and in lookups you start yourself. Below the threshold, the dashboard asks you to confirm before a lookup you start runs. Set it to `0` to disable the threshold.
+Only contacts at or above this score get a phone lookup: when they land on **To Call**, in scheduled searching, and in lookups you start yourself. Below the threshold, the dashboard asks you to confirm before a lookup you start runs. Set it to `0` to disable the threshold.
 
 If this threshold is lower than the pipeline threshold, the dashboard warns you: those contacts would get a paid phone lookup but never enter the pipeline. Select **Raise it to** to align the two.
 
@@ -111,12 +119,12 @@ Sorting a table on screen does not change this order.
 
 ## Refresh existing scores
 
-Saving **Settings → Targeting** refreshes the scores that code alone can recalculate, at once, without AI or credits:
+Saving **Settings → Targeting** brings existing scores up to date on its own. There is nothing to click.
 
-- Saving a change to weights (**Size fit** included), job titles, seniority levels, excluded titles, company sizes, or locations recalculates the scores of existing contacts and applies your filters to them again. There is nothing to click.
-- Saving a change to the free-text ICP, locations, industries, or keywords also asks **Update ICP scores?**. **Update scores now** has the AI re-evaluate your companies in the background, so you can keep working. A status line at the top of every page shows the progress. If the update stops, select **Try again** there. Choose **Later** to skip it.
+- A change to weights (**Size fit** included), job titles, seniority levels, excluded titles, company sizes, **People in**, **Headquarters in**, or industries recalculates the scores of existing contacts in the background, without AI or credits, and applies your filters to them again. Admins see **Recomputing scores in the background…** in the top-right corner, then **ICP scores are up to date.** If it stops, select **Try again** there.
+- A change to the free-text ICP, industries, or keywords also has the AI review your companies again. The review runs with your seats' pipeline runs and takes only companies still in play, where someone has not been contacted yet and no deal stage is set.
 
-If the instant recalculation did not finish, the to-do **ICP scores need updating** appears in your notifications with **Recompute scores now**. After you choose **Later**, the to-do stays until you run the AI refresh. Contacts added after a settings change are always scored against the current configuration.
+Contacts added after a settings change are always scored against the current configuration.
 
 ## Set buying signals
 
@@ -142,7 +150,7 @@ Save the page with **Save signals**. Companies with signals show a [**Why now**]
 
 ### Watch your companies
 
-**Watch your companies** checks your best-fit companies that have no live signal, each again every 2 weeks or every week, for 1 credit per company checked. Admins switch it on or off on the card and pick **Every 2 weeks** or **Weekly**. In the number field they also set how many companies it watches, or select **All** for as many as one round can check; everyone else reads, for example, **305 of 1,361 companies**. The card shows about how many credits a month that costs, the last check, the companies up next, and how many companies had a signal in the last 30 days. Signals it finds put those companies first in your automatic search.
+**Watch your companies** checks your best-fit companies that have no live signal, each again every 2 weeks or every week, for 1 credit per company checked. It leaves out companies the AI review found not a fit, and companies whose **Company Fit** is below your **Pipeline ICP threshold** unless the review found them a clear fit. Admins switch it on or off on the card and pick **Every 2 weeks** or **Weekly**. In the number field they also set how many companies it watches, or select **All** for as many as one round can check; everyone else reads, for example, **305 of 1,361 companies**. The card shows about how many credits a month that costs, the last check, the companies up next, and how many companies had a signal in the last 30 days. Signals it finds put those companies first in your automatic search.
 
 Under **Details**, **News** and **Job ads** each have a switch: news at your companies that makes what you sell more urgent, and job ads there for the roles in **Signal criteria**. One always stays on. They change only what this card checks; what counts stays in **Signal criteria**.
 
@@ -174,16 +182,16 @@ Both are read once a day, in the daily run of a seat with Sales Navigator, and a
 
 ### The market rule
 
-Where **New companies from signals** is switched on, a line at the top of **My jobs** and **Add to Pipeline** says whether to start from signals or to work through your companies and watch them. It compares the companies that match your **Targeting** with what your seats reach in about three months: the new people they contact each working day, over 65 working days, divided by the people per company on **Targeting**. Once your market is counted, **Details** shows the count and the reach. For admins, the matching choices carry **Recommended**: in the search's step 1 **People at my companies** or **New companies and their people**, and its **Automatically, every weekday**; in step 3 **Signals first, then Targeting** or **Only companies with a signal**; on **My jobs** the **Watch your companies** card while it is off. When a public list fits your Targeting, **Build a company list** carries the step 1 tag instead; see [Search at your companies](/configure/add-prospects#search-at-your-companies). **Job ads** carries **Recommended** where **Signal criteria** hold roles and your Targeting reaches Germany. It is advice, not a lock.
+Where **New companies from signals** is switched on, the market rule says whether to start from signals or to work through your companies and watch them. It compares the companies that match your **Targeting** with what your seats reach in about three months: the new people they contact each working day, over 65 working days, divided by the people per company on **Targeting**. For admins, the matching choices carry **Recommended**: in the search's step 1 **People at my companies** or **New companies and their people**, and its **Automatically, every weekday**; in step 3 **Signals first, then Targeting** or **Only companies with a signal**; on **My jobs** the **Watch your companies** card while it is off. When a public list fits your Targeting, **Build a company list** carries the step 1 tag instead; see [Search at your companies](/configure/add-prospects#search-at-your-companies). **Job ads** carries **Recommended** where **Signal criteria** hold roles and your Targeting reaches Germany. It is advice, not a lock.
 
-Before the first count, the line reads **Find out whether to start from signals.**, and after a change to **Targeting**, **Your Targeting changed since we last checked.** The info icon next to it explains how the rule works. Anyone on your account can then select **Check now** on **My jobs** or **Add to Pipeline**. It costs up to 0.25 credits, and the line reads **Checking how many companies fit your Targeting…** until the count is in. Where a seat with Sales Navigator can count it in its next daily run, the button reads **Check for free** instead, and the line then says **We check this for free in your next daily run.**
+The check sits in step 3 of the search, in the **Signals** box right above **Signals first, then Targeting** and **Only companies with a signal**. Before the first count it asks **Should I start with signals only?**, and after a change to **Targeting** it reads **Your Targeting changed since we last checked.** The info icon next to it explains how the rule works. Select **Check now**: it costs up to 0.25 credits, and the line reads **Checking how many companies fit your Targeting…** until the count is in. Where a seat with Sales Navigator can count it in its next daily run, the button reads **Check for free** instead, and the line then says **We check this for free in your next daily run.** Once the count is in, the line goes and the **Recommended** tags give the answer.
 
 ## Other targeting settings
 
 The first setting below sits in the **Search and lookups** row; the last two sit in the **Phones and calls** card.
 
-- **Export LinkedIn posts and comments** — when on, the agent reads what each prospect recently posted or commented on LinkedIn before writing to them. It takes a few minutes per prospect. Turning it off also disables the **Settings → Schedule** rule **No posts or comments in the last 30 days**.
-- **Phone lookups per seat** — whether each seat buys phone numbers at all, for contacts at or above the phone enrichment threshold. Next to it, **DACH only** buys numbers only for people living in Germany, Austria, Switzerland, or Liechtenstein, and none when it is not known where someone lives. Email addresses are looked up unless the seat is set to **LinkedIn only** under **Settings → Schedule**. A lookup you start yourself on **Contacts** ignores both switches, and credits are charged only when something is found.
+- **Export LinkedIn posts and comments** — when on, the agent reads what each prospect recently posted or commented on LinkedIn before writing to them. It takes a few minutes per prospect. Turning it off also disables the **Settings → Schedule** rule **No posts or comments in the last 30 days**. While none of your seats has LinkedIn connected, the setting says that no posts or comments are read, with **Connect LinkedIn**.
+- **Phone lookups per seat** — whether each seat buys phone numbers: once a contact lands on **To Call** and is at or above the phone enrichment threshold. Next to it, **DACH only** buys numbers only for people living in Germany, Austria, Switzerland, or Liechtenstein, and none when it is not known where someone lives. Email addresses are looked up unless the seat is set to **LinkedIn only** under **Settings → Schedule**. A lookup you start yourself on **Contacts** ignores both switches, and credits are charged only when something is found. You can also set the phone switch in step 4 of the search; see [Search at your companies](/configure/add-prospects#search-at-your-companies).
 - **Call list** — **Show a lead on the To Call tab** decides how early a lead with a phone number appears there, from **When the invite is sent** to **When all follow-ups are done (default)**, or **Never**. A lead you can no longer reach any other way always appears. This setting never changes what the agent sends. The default, **When all follow-ups are done**, waits until no channel has anything left to send. A LinkedIn invitation with no answer after 30 days no longer holds a lead back, so the lead joins **To Call** and the **Follow-ups done** tab.
 
 Automatic imports and searches live on **Add to Pipeline**, not here: see [Add prospects](/configure/add-prospects).
